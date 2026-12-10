@@ -24,6 +24,10 @@ to [Semantic Versioning](https://semver.org/).
   has a code owner, and `main` and release tags cannot be force-pushed or
   deleted.
 - 2026-11-08: Node 26 (current LTS) for CI, the lab and releases.
+- 2026-12-10: releases are staged. The `publish` workflow runs
+  `npm stage publish`, and a version goes live only after a maintainer approves
+  it on npmjs.com with two-factor authentication. The package also refuses
+  tokens that bypass two-factor authentication.
 
 ## [1.0.0] - 2026-10-15
 

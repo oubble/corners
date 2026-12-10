@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   publish:
-    name: npm publish (trusted publishing)
+    name: npm stage publish (trusted publishing)
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -44,4 +44,6 @@ jobs:
       - if: steps.registry.outputs.published != 'true'
         run: pnpm exec playwright install --with-deps
       - if: steps.registry.outputs.published != 'true'
-        run: npm publish # prepublishOnly runs the full verification
+        # prepublishOnly runs the full verification. The staged version goes live
+        # only after a maintainer approves it on npmjs.com with 2FA.
+        run: npm stage publish

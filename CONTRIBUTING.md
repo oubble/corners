@@ -50,18 +50,14 @@ major.
 1. Move the `Unreleased` notes in `CHANGELOG.md` under the new version and date.
 2. `npm version <patch|minor|major>` commits the bump and creates the tag.
 3. `git push --follow-tags`. The `publish` workflow checks that the tag matches
-   `package.json` and sits on `main`, runs the full suite and publishes through
-   npm trusted publishing (OIDC, no npm token), with provenance.
+   `package.json` and sits on `main`, runs the full suite and stages the
+   version on npm through trusted publishing (OIDC, no npm token).
+4. Approve the staged version on npmjs.com, or with `npm stage approve <id>`.
+   Approval asks for two-factor authentication, and only then does the
+   version go live.
 
-The very first version has to be published by hand, because npm only accepts
-trusted publishing for a package that already exists:
-
-```sh
-npm login
-npm publish --provenance=false
-```
-
-Then, on npmjs.com, open the package settings, add GitHub Actions as a trusted
-publisher (repository `oubble/corners`, workflow `publish.yml`, environment
-`npm`, allowed action `npm publish`) and from there on every release goes
-through the workflow.
+The trusted publisher lives in the package settings on npmjs.com: GitHub
+Actions, repository `oubble/corners`, workflow `publish.yml`, environment
+`npm`, with no allowed action beyond staging. npm expires a trusted publisher
+that is not used within two days of its creation. If it shows as expired,
+delete it and add it again shortly before you push the tag.
