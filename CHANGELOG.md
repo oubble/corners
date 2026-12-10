@@ -6,6 +6,11 @@ to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- 2026-12-10: the bug report form is valid YAML. Its environment placeholder
+  began with `@`, a character YAML reserves, so the form failed to parse.
+
 ### Security
 
 - 2026-11-08: releases are published by the `publish` workflow through npm
